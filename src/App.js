@@ -1,25 +1,28 @@
-import logo from './logo.svg';
 import './App.css';
+import { useMemo } from 'react';
+import useDevice from './hooks/useDevice';
+import MainWrapper from './components/mainWrapper';
+import PostsPage from './pages/posts';
+import Header from './components/header';
+import NavBar from './pages/navbar';
+import usePosts from './hooks/usePosts';
 
-function App() {
+const App = () => {
+  const { isMobile, isTablet } = useDevice();
+  const { searchValue, setSearchValue, searchedPosts, postDetails, handlePostClick, handlePostDetailsClose } = usePosts();
+
+  const mainWrapperWidth = useMemo(() => {
+    return isMobile ? '100%' : isTablet ? '90%' : '70%';
+  }, [isMobile, isTablet]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <MainWrapper sx={{ width: mainWrapperWidth, margin: '0 auto' }}>
+      <Header />
+      <NavBar searchValue={searchValue} setSearchValue={setSearchValue} />
+
+      <PostsPage searchedPosts={searchedPosts} postDetails={postDetails} onPostClick={handlePostClick} onPostDetailsClose={handlePostDetailsClose} />
+    </MainWrapper>
   );
-}
+};
 
 export default App;

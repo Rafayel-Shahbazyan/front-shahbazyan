@@ -1,38 +1,201 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
+.header {
+  background: white;
+  border-bottom: 0.063rem solid #eee;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  width: 100%; 
+  /* padding: 1rem 0; */
+  position: relative; 
+}
+
+.searchBar {
+  position: absolute; 
+  right: 0; 
+  display: flex;
+  align-items: center;
+}
+
+.menuStickyWrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.menu {
+  display: flex;
+  justify-content: center; 
+  gap: 1.75rem;
+  padding: 0.75rem 0;
+  background: white;
+  border-top: 0.063rem solid #eee;
+  position: relative; 
+  z-index: 100;
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+  position: relative;
+  --search-width: 11.25rem; 
+}
+
+
+.searchBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.375rem;
+  display: flex;
+  align-items: center;
+}
+
+.searchBtn img {
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform 0.3s;
+}
+
+.searchInput {
+  width: 0;
+  opacity: 0;
+  padding: 0.375rem 0.5rem;
+  margin-left: 0.5rem;
+  transition:
+    width 0.3s,
+    opacity 0.3s;
+  outline: none;
+}
+
+.searchContainer.open .searchInput {
+  width: var(--search-width);
+  opacity: 1;
+}
+
+.searchContainer.open {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.searchContainer.open .searchBtn img {
+  transform: rotate(90deg); 
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-item:hover .submenu {
+  display: block; 
+}
+
+.submenu-item.disabled {
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.menu-link {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: bolder;
+  font-family: 'Inter', sans-serif;
+  color: #111;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.menu-link-mobile {
+  font-size: 0.9375rem;
+  font-weight: bolder;
+  font-family: 'Inter', sans-serif;
+  color: #111;
+  text-decoration: none;
+  padding: 25rem 0;
+  cursor: pointer;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 12.5rem;
+  background-color: 'background.paper';
+  box-shadow: 0 0.25rem 0.5rem 0 rgba(0, 0, 0, 0.2), 0 0.375rem 1.25rem 0 rgba(0, 0, 0, 0.19);
+  z-index: 1000;
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  animation: fadeIn 0.15s ease-in-out;
+}
+
+.menu-item:hover .submenu {
+  display: flex; 
+}
+
+.submenu-item {
+  display: block;
+  padding: 0.313rem 0;
+  color: #111;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap; 
+  margin-bottom: 0.5rem;
+  font-size: 0.813rem;
+  font-weight: normal;
+  border-bottom: 0.063rem solid #eee;
+}
+
+.submenu-item:hover {
+  background: #f5f5f5;
+}
+
+.submenu-item.disabled {
+  pointer-events: none;
+  color: #aaa;
+}
+
+.sideMenuContent {
+  padding: 0.25rem;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+
+.disabled {
+  color: #aaa;
+  cursor: not-allowed;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 900;
+  transition: opacity 0.3s ease;
 }
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 0.25rem;
+  margin-top: 2.188rem;
+  transition: transform 0.3s ease;
+}
+

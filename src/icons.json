@@ -1,0 +1,15 @@
+{
+  "searchIcon": {
+    "1x": "/images/search.svg"
+  },
+  "chevronIcon": {
+    "down": "/images/chevronDown.svg"
+  },
+  "bars": {
+    "3": "/images/bars3.svg"
+  },
+  
+  "logo": {
+    "style": "/images/logo.png"
+  }
+}
